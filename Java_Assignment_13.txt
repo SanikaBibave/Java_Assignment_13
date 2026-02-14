@@ -1,0 +1,134 @@
+PART A – THEORY 
+1) Difference between HashSet and TreeSet
+Feature
+HashSetTreeSetData Structure
+Hash Table
+Red-Black Tree
+Order
+Does not maintain order
+Maintains sorted order
+Sorting
+No sorting
+Natural or Comparator sorting
+Performance
+O(1) average
+O(log n)
+Null Values
+Allows one null
+Does not allow null
+2) What is Map Interface?
+Map is an interface in Java that stores data in key-value pairs. Each key must be unique, but values can be duplicate. It is used when we want to access data using keys instead of index positions. Common implementations of Map are HashMap, LinkedHashMap, TreeMap, and Hashtable.
+The Map interface provides methods like put(), get(), remove(), containsKey(), and keySet(). It is widely used in real-time applications such as storing student records, employee details, and configuration settings where data is accessed using a unique key.
+3) Difference between HashMap and Hashtable
+Feature
+HashMap
+Hashtable
+SynchronizationNot synchronized
+Synchronized
+Thread Safe
+NoYesPerformance
+Faster
+Slower
+Null Key
+Allows multiple null values
+Does not allow null values
+Introduced In
+Java 1.2
+Java 1.0
+
+4) What is LinkedHashMap?
+LinkedHashMap is a class that extends HashMap and maintains insertion order of elements. It uses a combination of hash table and linked list to store elements. It allows one null key and multiple null values like HashMap.
+LinkedHashMap is useful when we want predictable iteration order. It provides slightly slower performance than HashMap due to maintaining order, but it is still efficient for most applications.
+5) What is TreeMap?
+TreeMap is a Map implementation that stores key-value pairs in sorted order based on keys. It uses Red-Black Tree internally and does not allow null keys. The elements are automatically sorted in natural order or by using a Comparator.
+TreeMap is useful when we need sorted data such as ranking systems or sorted reports. It has O(log n) time complexity for basic operations like put() and get().
+PART B 
+1) Compare Two ArrayLists
+import java.util.*;
+
+public class CompareArrayList {
+    public static void main(String[] args) {
+        ArrayList<String> list1 = new ArrayList<>();
+        ArrayList<String> list2 = new ArrayList<>();
+
+        list1.add("A");
+        list1.add("B");
+        list1.add("C");
+
+        list2.add("A");
+        list2.add("B");
+        list2.add("C");
+
+        if(list1.equals(list2)) {
+            System.out.println("Both ArrayLists are equal");
+        } else {
+            System.out.println("ArrayLists are not equal");
+        }
+    }
+}
+2) Find Frequency of Elements in ArrayList
+import java.util.*;
+
+public class FrequencyArrayList {
+    public static void main(String[] args) {
+        ArrayList<String> list = new ArrayList<>();
+        list.add("A");
+        list.add("B");
+        list.add("A");
+        list.add("C");
+        list.add("B");
+
+        for(String s : list) {
+            System.out.println("Frequency of " + s + " is " + Collections.frequency(list, s));
+        }
+    }
+}
+3) Convert ArrayList to Array
+import java.util.*;
+
+public class ArrayListToArray {
+    public static void main(String[] args) {
+        ArrayList<String> list = new ArrayList<>();
+        list.add("Java");
+        list.add("Python");
+        list.add("C++");
+
+        String[] arr = list.toArray(new String[0]);
+
+        for(String s : arr) {
+            System.out.println(s);
+        }
+    }
+}
+4) Convert Array to ArrayList
+import java.util.*;
+
+public class ArrayToArrayList {
+    public static void main(String[] args) {
+        String[] arr = {"Java", "Python", "C++"};
+
+        ArrayList<String> list = new ArrayList<>(Arrays.asList(arr));
+
+        for(String s : list) {
+            System.out.println(s);
+        }
+    }
+}
+5) Remove Duplicates using HashSet
+import java.util.*;
+
+public class RemoveDuplicates {
+    public static void main(String[] args) {
+        ArrayList<Integer> list = new ArrayList<>();
+        list.add(10);
+        list.add(20);
+        list.add(10);
+        list.add(30);
+        list.add(20);
+
+        HashSet<Integer> set = new HashSet<>(list);
+
+        System.out.println("After removing duplicates: " + set);
+    }
+}
+
